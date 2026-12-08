@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osnove HTML-a: Oznake i atributi u praksi</title>
+</head>
+<body>
+
+  <header id="vrh">
+    <h1>Učenje HTML-a: Oznake i atributi</h1>
+    <p>Praktični primjeri osnovnih HTML elemenata i njihovih atributa bez korištenja CSS-a.</p>
+    <nav aria-label="Glavna navigacija">
+      <ul>
+        <li><a href="#poveznice">Poveznice i atributi</a></li>
+        <li><a href="#slike">Slike i alternativni tekst</a></li>
+        <li><a href="#tablica">Tablica i zaglavlja</a></li>
+        <li><a href="#obrazac">Jednostavan obrazac</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="poveznice">
+      <h2>1. Poveznice (&lt;a&gt;) i korisni atributi</h2>
+      <p>
+        Atribut <code>href</code> određuje odredište, <code>title</code> prikazuje dodatni opis pri zadržavanju pokazivača,
+        a <code>target="_blank"</code> otvara poveznicu u novoj kartici.
+      </p>
+      <ul>
+        <li>
+          <a href="https://developer.mozilla.org/hr/docs/Web/HTML" target="_blank" rel="noopener noreferrer" title="MDN dokumentacija za HTML">
+            MDN Web Docs — HTML vodič (otvara se u novoj kartici)
+          </a>
+        </li>
+        <li>
+          <a href="mailto:ucenik@primjer.hr" title="Pošalji e-poruku">
+            Pošalji upit e-poštom (ucenik@primjer.hr)
+          </a>
+        </li>
+        <li>
+          <a href="#vrh">Povratak na vrh stranice (sidro preko <code>id</code> atributa)</a>
+        </li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section id="slike">
+      <h2>2. Slike (&lt;img&gt;) i atributi <code>src</code>, <code>alt</code>, <code>width</code>, <code>height</code></h2>
+      <p>
+        Oznaka <code>&lt;img&gt;</code> nema završnu oznaku. Atribut <code>alt</code> opisuje sliku kada se ona ne može učitati
+        ili kada je čitaju čitači zaslona.
+      </p>
+      <figure>
+        <img src="https://via.placeholder.com/400x150?text=Primjer+HTML+slike" alt="Primjer pravokutne slike dimenzija 400 puta 150 piksela" width="400" height="150">
+        <figcaption>Slika 1: Prikaz atributa <code>src</code>, <code>alt</code>, <code>width</code> i <code>height</code>.</figcaption>
+      </figure>
+    </section>
+
+    <hr>
+
+    <section id="tablica">
+      <h2>3. Tablica (&lt;table&gt;) i atributi <code>border</code>, <code>scope</code>, <code>colspan</code></h2>
+      <p>
+        Tablice služe za tabelarne podatke, a atributi poput <code>scope</code> i <code>colspan</code> jasnije povezuju ćelije i stupce.
+      </p>
+      <table border="1">
+        <caption>Pregled zadataka za vježbu</caption>
+        <thead>
+          <tr>
+            <th scope="col">Oznaka</th>
+            <th scope="col">Karakterističan atribut</th>
+            <th scope="col">Što radi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;a&gt;</code></td>
+            <td><code>href</code></td>
+            <td>Postavlja adresu poveznice</td>
+          </tr>
+          <tr>
+            <td><code>&lt;img&gt;</code></td>
+            <td><code>alt</code></td>
+            <td>Daje tekstualni opis slike</td>
+          </tr>
+          <tr>
+            <td><code>&lt;input&gt;</code></td>
+            <td><code>type</code>, <code>placeholder</code>, <code>required</code></td>
+            <td>Definira vrstu polja, podsjetnik i obvezan unos</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Ukupno prikazana 3 osnovna primjera iz prakse.</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <hr>
+
+    <section id="obrazac">
+      <h2>4. Jednostavan obrazac (&lt;form&gt;, &lt;label&gt;, &lt;input&gt;, &lt;select&gt;, &lt;button&gt;)</h2>
+      <p>
+        Povezivanje <code>&lt;label for="..."&gt;</code> s <code>&lt;input id="..."&gt;</code> poboljšava pristupačnost i omogućuje
+        klik na natpis za fokusiranje polja.
+      </p>
+      <form action="#" method="get">
+        <fieldset>
+          <legend>Prijava na vježbu HTML-a</legend>
+
+          <p>
+            <label for="ime">Ime i prezime:</label><br>
+            <input type="text" id="ime" name="ime" placeholder="npr. Ana Kovačević" required>
+          </p>
+
+          <p>
+            <label for="email">E-adresa:</label><br>
+            <input type="email" id="email" name="email" placeholder="ana@primjer.hr" required>
+          </p>
+
+          <p>
+            <label for="razina">Trenutno iskustvo:</label><br>
+            <select id="razina" name="razina">
+              <option value="pocetnik" selected>Početnik (prvi koraci)</option>
+              <option value="osnovno">Poznajem osnovne oznake</option>
+            </select>
+          </p>
+
+          <p>
+            <input type="checkbox" id="potvrda" name="potvrda" value="da" required>
+            <label for="potvrda">Želim spremati bilješke nakon svake vježbe</label>
+          </p>
+
+          <p>
+            <button type="submit">Pošalji podatke</button>
+            <button type="reset">Očisti polja</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p>Izrađeno za vježbu čistog HTML-a (bez CSS-a). Datum: <time datetime="2026-12-08">8. prosinca 2026.</time></p>
+  </footer>
+
+</body>
+</html>
