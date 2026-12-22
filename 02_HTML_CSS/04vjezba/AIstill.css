@@ -1,0 +1,110 @@
+  
+        /* Osnovni stilovi i božićna paleta boja */
+        :root {
+            --bozic-crvena: #b3000c;
+            --bozic-zelena: #0b6623;
+            --zlatna: #d4af37;
+            --snjezna-bijela: #f9f9f9;
+            --tamna-pozadina: #1a2e1a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--tamna-pozadina);
+            color: var(--snjezna-bijela);
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* CSS GRID - Glavni raspored stranice */
+        .bozicni-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas: 
+                "header header"
+                "main sidebar"
+                "footer footer";
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 90vh;
+        }
+
+        /* Stilovi za dijelove grida */
+        header {
+            grid-area: header;
+            background: linear-gradient(135deg, var(--bozic-crvena), #800000);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            border: 3px solid var(--zlatna);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        main {
+            grid-area: main;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--zlatna);
+        }
+
+        aside {
+            grid-area: sidebar;
+            background-color: rgba(11, 102, 35, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--bozic-zelena);
+        }
+
+        footer {
+            grid-area: footer;
+            background-color: #111;
+            color: var(--zlatna);
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* Unutrašnji Grid za kartice unutar glavnog sadržaja */
+        .kartice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .kartica {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid var(--zlatna);
+            transition: transform 0.3s ease;
+        }
+
+        .kartica:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Prilagodba za manje ekrane (mobitele) */
+        @media (max-width: 768px) {
+            .bozicni-layout {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "main"
+                    "sidebar"
+                    "footer";
+            }
+        }
+    
