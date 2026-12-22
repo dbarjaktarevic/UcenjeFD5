@@ -1,0 +1,72 @@
+body {
+    background-color: antiquewhite;
+}
+
+.desno {
+    float: left;
+}
+
+.clear {
+    clear: both;
+}
+
+#izbornik {
+    display: flex;
+    list-style-type: none;
+    gap: 20px;
+    
+}
+
+
+#izbornik > li a{
+    text-decoration: none;
+    color: black;
+    font-family: sans-serif;
+    padding-bottom: 10px;
+/* border: 1px solid blue; */
+padding: 20px;
+}
+
+#izbornik > li > a{
+    border-bottom: 4px solid orange; 
+}
+
+
+/*AI DAJ MI PRIMJER ZA FLEX/ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /*AI PRIMJER ZA FLEX/
